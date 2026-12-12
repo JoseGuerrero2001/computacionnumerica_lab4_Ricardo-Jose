@@ -8,6 +8,24 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 
+#Carga de archivos csv
+
+def cargar_caudal(ruta_csv):
+    """Lee caudal_maule.csv (separador ';' y coma decimal)."""
+    t_lista, q_lista = [], []
+    with open(ruta_csv, "r", encoding="latin-1") as f:
+        lineas = f.read().splitlines()
+
+    for linea in lineas[1:]:
+        if not linea.strip():
+            continue
+        partes = linea.strip().split(";")
+        t_lista.append(float(partes[0].replace(",", ".")))
+        q_lista.append(float(partes[1].replace(",", ".")))
+
+    return np.array(t_lista), np.array(q_lista)
+
+
 
 #Funcion trapecio
 
