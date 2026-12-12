@@ -1,0 +1,5 @@
+Colocar en la terminal del sistema Operativo:
+
+
+pip install numpy 
+pip install matplot
