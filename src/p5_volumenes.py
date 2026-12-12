@@ -23,3 +23,10 @@ def cargar_lluvia(ruta_csv):
 
     return np.array(t_lista), np.array(p_lista)
 
+def main():
+    raiz = Path(__file__).resolve().parent.parent
+    ruta_csv = raiz / "data" / "lluvia_talca.csv"
+    carpeta_res = raiz / "results"
+    carpeta_res.mkdir(exist_ok=True)
+
+    t_all, p_all = cargar_lluvia(ruta_csv)
