@@ -28,3 +28,10 @@ def trapecio_bloques(y, h):
     for i in range(len(y) - 1):
         total += (h / 2.0) * (y[i] + y[i + 1])
     return total
+
+def simpson_13_bloques(y, h):
+    total =  0.0
+    for i in range(0, len(y) - 1, 2):
+        total += (h/3.0)* (y[i] + 4.0 * y[i + 1] + y[i+2])
+    return total
+
