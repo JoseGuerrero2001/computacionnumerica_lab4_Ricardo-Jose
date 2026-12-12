@@ -66,3 +66,39 @@ def main():
     print("=== P3: Diferenciación Numérica ===")
     print(f"Máxima intensidad P'({t_max:.0f}) = {i_max:.4f} mm/h -> {caudal_lluvia_m3h:.4f} m^3/h")
     print(f"P'(78) con h=1 h: {dp_78_h1:.4f} mm/h (vs {dp_vals[-1]:.4f} mm/h con h=3 h)")
+
+    # Exportar tablas CSV a results/
+    with open(carpeta_res / "p3_intensidad_lluvia.csv", "w", encoding="utf-8") as f:
+        f.write("t_h;P_prima_mm_h\n")
+        for ti, dp in zip(t_eval_lluvia, dp_vals):
+            f.write(f"{ti:.0f};{dp:.4f}\n")
+
+    with open(carpeta_res / "p3_tasa_caudal.csv", "w", encoding="utf-8") as f:
+        f.write("t_dias;Q_prima_m3s_dia\n")
+        for ti, dq in zip(t_eval_caudal, dq_vals):
+            f.write(f"{ti};{dq:.4f}\n")
+
+    # Generar gráfico doble en results/
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+
+    ax1.bar([str(int(t)) for t in t_eval_lluvia], dp_vals, color="tab:blue", width=0.5)
+    ax1.set_title("Intensidad de Lluvia P'(t) en Talca (h = 3 h)")
+    ax1.set_xlabel("Tiempo t [h]")
+    ax1.set_ylabel("Intensidad P'(t) [mm/h]")
+    ax1.grid(True, axis="y", linestyle="--", alpha=0.5)
+
+    colores = ["tab:green" if v >= 0 else "tab:red" for v in dq_vals]
+    ax2.bar([str(t) for t in t_eval_caudal], dq_vals, color=colores, width=0.5)
+    ax2.axhline(0, color="black", linewidth=0.9)
+    ax2.set_title("Tasa de Variación Q'(t) del Río Maule")
+    ax2.set_xlabel("Tiempo t [días]")
+    ax2.set_ylabel("Q'(t) [(m³/s)/día]")
+    ax2.grid(True, axis="y", linestyle="--", alpha=0.5)
+
+    plt.tight_layout()
+    plt.savefig(carpeta_res / "p3_tasas_variacion.png", dpi=150)
+    plt.close()
+
+
+if __name__ == "__main__":
+    main()

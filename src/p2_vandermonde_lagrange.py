@@ -109,7 +109,7 @@ def main():
     q_peak2 = evaluar_polinomio(t_peak2, coefs2)
     fecha_peak2 = dias_a_fecha_hora(t_peak2)
 
-    print("- - - P2: Vandermonde y Lagrange - - -")
+    print("=== P2: Vandermonde y Lagrange ===")
     print(f"P3(2.5) Vandermonde: {val_vand:.4f}| Lagrange: {val_lagr:.4f} m^3/s")
     print(f"Peak P3: t* = {t_peak3:.4f} d ({fecha_peak3}) -> {q_peak3:.4f} m^3/s")
     print(f"Peak P2: t* = {t_peak2:.4f} d ({fecha_peak2}) -> {q_peak2:.4f} m^3/s")
