@@ -19,3 +19,7 @@ def resolver_gauss(A, b):
         x[i] = (M[i, -1] - np.dot(M[i, i + 1:n], x[i + 1:n])) / M[i, i]
     return x
 
+def evaluar_polinomio(t, coefs):
+    #Evalúa a_n*t^n + ... + a_1*t + a_0
+    grado = len(coefs) - 1
+    return sum(coefs[i] * (t ** (grado - i)) for i in range(len(coefs)))
