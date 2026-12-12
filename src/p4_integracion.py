@@ -21,3 +21,10 @@ def cargar_caudal(ruta_csv):
         q_lista.append(float(partes[1].replace(",", ".")))
 
     return np.array(t_lista), np.array(q_lista)
+
+
+def trapecio_bloques(y, h):
+    total = 0.0
+    for i in range(len(y) - 1):
+        total += (h / 2.0) * (y[i] + y[i + 1])
+    return total
