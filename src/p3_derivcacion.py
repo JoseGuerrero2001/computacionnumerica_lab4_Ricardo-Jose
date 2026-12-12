@@ -54,3 +54,11 @@ def main():
     # P3.2 y P3.3
     dp_78_h1 = derivada_central(148.7, 141.5, 1.0)
     caudal_lluvia_m3h = i_max * 0.001 * (232.0 * 1e6)
+
+    # P3.4: Q'(t) para t = 1..7 días (h = 1 día)
+    t_eval_caudal = list(range(1, 8))
+    dq_vals = []
+    for ti in t_eval_caudal:
+        q_mas = q_caudal[np.where(t_caudal == ti + 1.0)[0][0]]
+        q_menos = q_caudal[np.where(t_caudal == ti - 1.0)[0][0]]
+        dq_vals.append(derivada_central(q_mas, q_menos, 1.0))
