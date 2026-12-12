@@ -62,3 +62,7 @@ def main():
         q_mas = q_caudal[np.where(t_caudal == ti + 1.0)[0][0]]
         q_menos = q_caudal[np.where(t_caudal == ti - 1.0)[0][0]]
         dq_vals.append(derivada_central(q_mas, q_menos, 1.0))
+
+    print("=== P3: Diferenciación Numérica ===")
+    print(f"Máxima intensidad P'({t_max:.0f}) = {i_max:.4f} mm/h -> {caudal_lluvia_m3h:.4f} m^3/h")
+    print(f"P'(78) con h=1 h: {dp_78_h1:.4f} mm/h (vs {dp_vals[-1]:.4f} mm/h con h=3 h)")
