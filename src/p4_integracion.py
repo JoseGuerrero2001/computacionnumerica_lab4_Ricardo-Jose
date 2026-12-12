@@ -50,7 +50,7 @@ def boole_n4_bloques(y, h):
     total = 0.0
     for i in range(0, len(y) - 1, 4):
         total += (2.0 * h/ 45.0) * (
-            7.0 * y[i]+ 32.0 * y[i+2] + 32.0 *y[i+3] + 7.0 * y[i+4])
+            7.0 * y[i]+ 32.0 * y[i+1] + 12.0 * y [i+2] + 32.0 *y[i+3] + 7.0 * y[i+4])
     return total
 
 def main():
