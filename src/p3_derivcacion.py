@@ -30,3 +30,27 @@ def derivada_central(y_mas, y_menos, h):
     return (y_mas - y_menos) / (2.0 * h)
 
 
+def main():
+    raiz = Path(__file__).resolve().parent.parent
+    carpeta_data = raiz / "data"
+    carpeta_res = raiz / "results"
+    carpeta_res.mkdir(exist_ok=True)
+
+    t_lluvia, p_lluvia = cargar_csv(carpeta_data / "lluvia_talca.csv")
+    t_caudal, q_caudal = cargar_csv(carpeta_data / "caudal_maule.csv")
+
+    # P3.1: P'(t) con h = 3 h
+    t_eval_lluvia = [6.0, 18.0, 30.0, 54.0, 78.0]
+    h_lluvia = 3.0
+    dp_vals = []
+    for ti in t_eval_lluvia:
+        p_mas = p_lluvia[np.where(t_lluvia == ti + h_lluvia)[0][0]]
+        p_menos = p_lluvia[np.where(t_lluvia == ti - h_lluvia)[0][0]]
+        dp_vals.append(derivada_central(p_mas, p_menos, h_lluvia))
+
+    i_max = max(dp_vals)
+    t_max = t_eval_lluvia[dp_vals.index(i_max)]
+
+    # P3.2 y P3.3
+    dp_78_h1 = derivada_central(148.7, 141.5, 1.0)
+    caudal_lluvia_m3h = i_max * 0.001 * (232.0 * 1e6)
