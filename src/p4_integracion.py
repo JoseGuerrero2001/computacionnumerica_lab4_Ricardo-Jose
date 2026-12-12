@@ -40,3 +40,10 @@ def simpson_38_bloques(y, h):
     for i in range(0, len(y) - 1,3):
         total += (3.0 * h/ 8.0) * (y[i] + 3.0* y[i+1]+ 3.0 * y[i + 2] + y[i + 3])
     return total
+
+def boole_n4_bloques(y, h):
+    total = 0.0
+    for i in range(0, len(y) - 1, 4):
+        total += (2.0 * h/ 45.0) * (
+            7.0 * y[i]+ 32.0 * y[i+2] + 32.0 *y[i+3] + 7.0 * y[i+4])
+    return total
