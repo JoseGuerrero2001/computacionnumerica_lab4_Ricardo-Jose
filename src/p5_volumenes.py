@@ -35,3 +35,9 @@ def main():
     p96 = p_all[np.where(t_all == 96.0)[0][0]]
     vol_total_m3 = p96 * 0.001 * (232.0 * 1e6)
     piscinas = vol_total_m3 / 2500.0
+
+    # P5.2: Lluvia diaria 23 y 24 de junio
+    p24 = p_all[np.where(t_all == 24.0)[0][0]]
+    p72 = p_all[np.where(t_all == 72.0)[0][0]]
+    p48_est = 82.9100
+    p48_real = 82.4000
