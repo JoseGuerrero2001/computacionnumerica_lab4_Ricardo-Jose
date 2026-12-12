@@ -41,3 +41,24 @@ def main():
     p72 = p_all[np.where(t_all == 72.0)[0][0]]
     p48_est = 82.9100
     p48_real = 82.4000
+
+    lluvia_23_est = p48_est - p24
+    lluvia_24_est = p72 - p48_est
+    lluvia_23_real = p48_real - p24
+    lluvia_24_real = p72 - p48_real
+
+    print("=== P5: Volúmenes Llovidos sobre Talca ===")
+    print(f"Volumen total: {vol_total_m3:.4f} m^3 ({piscinas:.4f} piscinas olímpicas)")
+    print(f"23 jun -> Est: {lluvia_23_est:.4f} mm | Real: {lluvia_23_real:.4f} mm")
+    print(f"24 jun -> Est: {lluvia_24_est:.4f} mm | Real: {lluvia_24_real:.4f} mm")
+
+    # Exportar tabla CSV a results/
+    ruta_tabla = carpeta_res / "p5_volumenes_lluvia.csv"
+    with open(ruta_tabla, "w", encoding="utf-8") as f:
+        f.write("concepto;valor;unidad\n")
+        f.write(f"Volumen total llovido Talca (96 h);{vol_total_m3:.4f};m3\n")
+        f.write(f"Equivalente piscinas olimpicas;{piscinas:.4f};piscinas\n")
+        f.write(f"Lluvia 23 junio (P48 estimado);{lluvia_23_est:.4f};mm\n")
+        f.write(f"Lluvia 23 junio (P48 real);{lluvia_23_real:.4f};mm\n")
+        f.write(f"Lluvia 24 junio (P48 estimado);{lluvia_24_est:.4f};mm\n")
+        f.write(f"Lluvia 24 junio (P48 real);{lluvia_24_real:.4f};mm\n")
