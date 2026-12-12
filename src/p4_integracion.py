@@ -35,3 +35,8 @@ def simpson_13_bloques(y, h):
         total += (h/3.0)* (y[i] + 4.0 * y[i + 1] + y[i+2])
     return total
 
+def simpson_38_bloques(y, h):
+    total = 0.0
+    for i in range(0, len(y) - 1,3):
+        total += (3.0 * h/ 8.0) * (y[i] + 3.0* y[i+1]+ 3.0 * y[i + 2] + y[i + 3])
+    return total
