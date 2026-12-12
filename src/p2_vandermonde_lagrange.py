@@ -23,3 +23,15 @@ def evaluar_polinomio(t, coefs):
     #Evalúa a_n*t^n + ... + a_1*t + a_0
     grado = len(coefs) - 1
     return sum(coefs[i] * (t ** (grado - i)) for i in range(len(coefs)))
+
+def lagrange(x_nodos, y_nodos, t_eval):
+    #Evalúa el polinomio interpolante en forma de Lagrange.
+    total = 0.0
+    n = len(x_nodos)
+    for i in range(n):
+        li = 1.0
+        for j in range(n):
+            if i != j:
+                li *= (t_eval - x_nodos[j]) / (x_nodos[i] - x_nodos[j])
+        total += y_nodos[i] * li
+    return total
