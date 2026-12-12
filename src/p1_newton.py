@@ -6,10 +6,31 @@
 
 import numpy as np
 
+# Leer el archivo lluvia_talca.csv (separado por ; y trabajando con "," para los decimales)
 
+def carga_lluvia(ruta_csv):
+
+    t_lista = []
+    p_lista = []
+
+    with open(ruta_csv , "r" , encoding="latin-1") as f:
+
+        lineas = f.read().splitlines()
+
+    for linea in lineas[1 : ]:
+        if not linea.strip():
+            continue
+        partes = partes = linea.strip().split(";")
+        t_val = float(partes[0].replace(",", "."))
+        p_str = partes[1].strip()
+        p_val = np.nan if p_str.lower() == "sin dato" else float(p_str.replace(",", "."))
+        t_lista.append(t_val)
+        p_lista.append(p_val)
+    return np.array(t_lista), np.array(p_lista)
 
 
 # Construccion de la tabla de diferencias divididas de Newton
+
 def diferencias_divivididas(x , y):
 
     n = len( x )
@@ -25,6 +46,7 @@ def diferencias_divivididas(x , y):
 
 
 # Evaluacion de el polinomio de Newton progresivo en t_eval
+
 def newton_progresivo(x , tabla ,t_eval):
 
     resultado = tabla [0 ,0]
@@ -37,6 +59,7 @@ def newton_progresivo(x , tabla ,t_eval):
 
 
 # Evaluacion de el polinomio de Newton regresivo en t_eval
+
 def newton_regresivo(x , tabla , t_eval):
     n = len(x)
     resultado = tabla[n - 1 , 0]
