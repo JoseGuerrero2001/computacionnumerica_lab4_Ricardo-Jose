@@ -81,16 +81,16 @@ def main():
     t4 = t_all[idx4]
     q4 = q_all[idx4]
 
-    A4 = np.column_stack([t**3, t4**2, t4, np.ones_like(t4)])
+    A4 = np.column_stack([t4**3, t4**2, t4, np.ones_like(t4)])
     coefs3 = resolver_gauss(A4, q4)
 
     # P2.2: Verificación en valor t = 2.5
     val_vand = evaluar_polinomio(2.5, coefs3)
-    coefs3 = lagrange(t4, q4, 2.5)
+    val_lagr = lagrange(t4, q4, 2.5)
 
     #P2.3: Momento Peak cúbico P3'(t) = 0
     a3, a2, a1, _ = coefs3
-    A_cuad, B_cuad**2 - 4.0 * A_cuad * C_cuad
+    A_cuad, B_cuad, C_cuad = 3.0 * a3, 2.0 * a2, a1
     disc = B_cuad**2 - 4.0 * A_cuad * C_cuad
     r1 = (-B_cuad + np.sqrt(disc)) / (2.0 * A_cuad) 
     r2 = (-B_cuad - np.sqrt(disc)) / (2.0 * A_cuad)
@@ -109,7 +109,7 @@ def main():
     q_peak2 = evaluar_polinomio(t_peak2, coefs2)
     fecha_peak2 = dias_a_fecha_hora(t_peak2)
 
-    print("- - - P2: Vandermonde y Lagrange - - -")
+    print("=== P2: Vandermonde y Lagrange ===")
     print(f"P3(2.5) Vandermonde: {val_vand:.4f}| Lagrange: {val_lagr:.4f} m^3/s")
     print(f"Peak P3: t* = {t_peak3:.4f} d ({fecha_peak3}) -> {q_peak3:.4f} m^3/s")
     print(f"Peak P2: t* = {t_peak2:.4f} d ({fecha_peak2}) -> {q_peak2:.4f} m^3/s")
@@ -118,7 +118,7 @@ def main():
     ruta_tabla = carpeta_res / "p2_peaks_crecida.csv"
     with open(ruta_tabla, "w", encoding="utf-8") as f:
         f.write("modelo;t_peak_dias;fecha_hora_aprox;Q_max_m3s;tipo_calculo\n")
-        f.write(f"Cubico P3 (S={{0,1,2,3}}); {t_peak3:4f};{fecha_peak3};{q_peak3:.4f};Interpolacion\n")
+        f.write(f"Cubico P3 (S={{0,1,2,3}}); {t_peak3:.4f};{fecha_peak3};{q_peak3:.4f};Interpolacion\n")
         f.write(f"Cuadratico P2 (S={{1,2,3}});{t_peak2:.4f};{fecha_peak2};{q_peak2:.4f};Interpolacion\n")
 
     #Generar gráfico en results/
@@ -144,5 +144,5 @@ def main():
     plt.close()
 
 
-    if __name__ == "__main__":
-        main()
+if __name__ == "__main__":
+    main()
