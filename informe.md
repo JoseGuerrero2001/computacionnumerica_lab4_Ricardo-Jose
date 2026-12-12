@@ -116,7 +116,7 @@ $$P_3(t) = -329.9750\,t^3 + 824.8050\,t^2 + 1874.6800\,t + 1072.9900\quad [\text
 
 ### 2.3 Estimación del Instante y Caudal Peak de Crecida ($P_3'(t) = 0$)
 
-Derivando $P_3(t)$ e igualando a cero para hallar el extremo local:
+Derivando $P_3(t)$, e igualando a cero para hallar el extremo local:
 
 $$P_3'(t) = 3a_3 t^2 + 2a_2 t + a_1 = -989.9250\,t^2 + 1649.6100\,t + 1874.6800 = 0$$
 
@@ -151,7 +151,7 @@ Empleando la fórmula de diferencias finitas centradas de 3 puntos con orden de 
 
 $$P'(t_i) \approx \frac{P(t_i + h) - P(t_i - h)}{2h}, \quad h = 3\text{ h}$$
 
-Los resultados obtenidos (exportados en `results/p3_intensidad_lluvia.csv`) son:
+Los resultados obtenidos (exportados en 'results/p3_intensidad_lluvia.csv') son:
 | Tiempo $t$ $[\text{h}]$ | $P(t - 3)$ $[\text{mm}]$ | $P(t + 3)$ $[\text{mm}]$ | Cálculo Numérico | Intensidad $P'(t)$ $[\text{mm/h}]$ |
 | $6$ | $1.4000$ | $23.6000$ | $(23.6 - 1.4) / 6$ | $3.7000$ |
 | $18$ | $36.7000$ | $53.0000$ | $(53.0 - 36.7) / 6$ | $2.7167$ |
@@ -159,27 +159,27 @@ Los resultados obtenidos (exportados en `results/p3_intensidad_lluvia.csv`) son:
 | $54$ | $90.6000$ | $102.2000$ | $(102.2 - 90.6) / 6$ | $1.9333$ |
 | $78$ | $122.7000$ | $149.7000$ | $(149.7 - 122.7) / 6$ | **$4.5000$** |
 
-* **Instante de máxima intensidad:** Se registra en **$t = 78\text{ h}$** (25 de junio a las 06:00 h) con una intensidad promedio centrada de **$4.5000\text{ mm/h}$**.
+* **Instante de máxima intensidad:** Se registra en **$t = 78\text{h}$** (25 de junio a las 06:00 h) con una intensidad promedio centrada de **$4.5000\text{mm/h}$**.
 
-### 3.2 Refinamiento en $t = 78\text{ h}$ con Paso $h = 1\text{ h}$
+### 3.2 Refinamiento en $t = 78\text{h}$ con Paso $h = 1\text{h}$
 
-Utilizando los registros horarios adicionales $P(77) = 141.5\text{ mm}$ y $P(79) = 148.7\text{ mm}$ con $h = 1\text{ h}$:
+Utilizando los registros horarios adicionales $P(77) = 141.5\text{mm}$ y $P(79) = 148.7\text{mm}$ con $h = 1\text{h}$:
 
-$$P'(78) \approx \frac{P(79) - P(77)}{2(1)} = \frac{148.7 - 141.5}{2} = \mathbf{3.6000\text{ mm/h}}$$
+$$P'(78) \approx \frac{P(79) - P(77)}{2(1)} = \frac{148.7 - 141.5}{2} = \mathbf{3.6000\text{mm/h}}$$
 
-* **Explicación de la diferencia respecto a $h = 3\text{ h}$ ($4.5000\text{ mm/h}$):** La estimación con $h = 3\text{ h}$ promedia la pendiente sobre una ventana amplia de $6\text{ horas}$ ($[75, 81]$), absorbiendo el aguacero torrencial ocurrido entre $t = 75$ y $t = 78\text{ h}$ (donde cayeron $25.5\text{ mm}$ en 3 horas, a razón de $8.5\text{ mm/h}$). 
-En cambio, al reducir el paso a $h = 1\text{ h}$ ($[77, 79]$), la derivada captura con mayor fidelidad local que a las $78\text{ h}$ el núcleo más intenso ya había pasado y la lluvia comenzaba a declinar,
- además de disminuir el error de truncamiento teórico $\mathcal{O}(h^2)$ en un factor de $9$.
+* **Explicación de la diferencia respecto a $h = 3\text{h}$ ($4.5000\text{ mm/h}$):** La estimación con $h = 3\text{h}$ promedia la pendiente sobre una ventana amplia de $6\text{horas}$ ($[75, 81]$), absorbiendo el aguacero torrencial ocurrido entre $t = 75$ y $t = 78\text{h}$ (donde cayeron $25.5\text{mm}$ en 3 horas, a razón de $8.5\text{mm/h}$). 
+En cambio, al reducir el paso a $h = 1\text{h}$ ($[77, 79]$), la derivada captura con mayor fidelidad local que a las $78\text{h}$ el núcleo más intenso ya había pasado y la lluvia comenzaba a declinar,
+además de disminuir el error de truncamiento teórico $\mathcal{O}(h^2)$ en un factor de $9$.
 
 ### 3.3 Caudal Volumétrico Precipitado sobre la Comuna de Talca
 
-Dado que $1\text{ mm}$ de precipitación equivale a $1\text{ L/m}^2 = 0.001\text{ m}^3/\text{m}^2$, y la superficie urbana de Talca es $A = 232\text{ km}^2 = 2.32 \times 10^8\text{ m}^2$:
+Dado que $1\text{mm}$ de precipitación equivale a $1\text{L/m}^2 = 0.001\text{m}^3/\text{m}^2$, y la superficie urbana de Talca es $A = 232\text{km}^2 = 2.32 \times 10^8\text{m}^2$:
 
-$$Q_{\text{lluvia}} = 4.5000\text{ mm/h} \times 0.001\text{ m/mm} \times (232 \times 10^6\text{ m}^2) = \mathbf{1\,044\,000.0000\text{ m}^3/\text{h}}$$
+$$Q_{\text{lluvia}} = 4.5000\text{mm/h} \times 0.001\text{m/mm} \times (232\times 10^6\text{m}^2) = \mathbf{1\,044\,000.0000\text{m}^3/\text{h}}$$
 
 ### 3.4 Tasa de Variación del Caudal $Q'(t)$ del Río Maule ($t = 1, \dots, 7\text{ días}$)
 
-Aplicando diferencias finitas centradas con paso $h = 1\text{ día}$ mediante $Q'(t_i) \approx \frac{Q(t_i + 1) - Q(t_i - 1)}{2}$ (exportado en `results/p3_tasa_caudal.csv`):
+Aplicando diferencias finitas centradas con paso $h = 1\text{ día}$ mediante $Q'(t_i) \approx \frac{Q(t_i + 1) - Q(t_i - 1)}{2}$ (exportado en 'results/p3_tasa_caudal.csv'):
 | Tiempo $t$ $[\text{días}]$ | Fecha | $Q(t - 1)$ $[\text{m}^3/\text{s}]$ | $Q(t + 1)$ $[\text{m}^3/\text{s}]$ | Tasa $Q'(t)$ $[(\text{m}^3/\text{s})/\text{día}]$ |
 | $1$ | 23-jun | $1072.99$ | $5481.77$ | **$+2204.3900$** |
 | $2$ | 24-jun | $3442.50$ | $5210.95$ | $+884.2250$ |
@@ -191,9 +191,9 @@ Aplicando diferencias finitas centradas con paso $h = 1\text{ día}$ mediante $Q
 
 * **Interpretación física de signos y magnitudes:**
   * **Crecida más rápida:** Ocurre en **$t = 1\text{ día}$** (23 de junio), con $Q'(1) = +2204.3900\text{ (m}^3/\text{s})/\text{día}$, reflejando el aporte masivo de escorrentía directa tras el inicio del temporal. 
-  En $t = 2\text{ días}$ el caudal sigue subiendo ($Q' > 0$), pero desacelerando al acercarse al peak.
-  * **Descenso (recesión) más rápido:** Ocurre en **$t = 4\text{ días}$** (26 de junio), con $Q'(4) = -1398.2450\text{ (m}^3/\text{s})/\text{día}$, instante en que se vacía rápidamente el almacenamiento superficial de la cuenca. 
-  A partir de $t = 5\text{ días}$ el descenso se amortigua progresivamente debido al vaciado lento del flujo base subterráneo.
+  En $t = 2\text{días}$ el caudal sigue subiendo ($Q' > 0$), pero desacelerando al acercarse al peak.
+  * **Descenso (recesión) más rápido:** Ocurre en **$t = 4\text{ días}$** (26 de junio), con $Q'(4) = -1398.2450\text{(m}^3/\text{s})/\text{día}$, instante en que se vacía rápidamente el almacenamiento superficial de la cuenca. 
+  A partir de $t = 5\text{días}$ el descenso se amortigua progresivamente debido al vaciado lento del flujo base subterráneo.
 
 ![Tasas de Variación de Lluvia y Caudal](results/p3_tasas_variacion.png)
 
@@ -201,7 +201,7 @@ Aplicando diferencias finitas centradas con paso $h = 1\text{ día}$ mediante $Q
 
 ## Pregunta 4: Volumen Total Evacuado por el Río Maule — Integración de Newton-Cotes
 
-**Script asociado:** `src/p4_integracion.py`
+**Script asociado:** 'src/p4_integracion.py'
 
 Para cuantificar el volumen total evacuado $V = \int_{t_0}^{t_{12}} Q(t)\,dt$ entre el 22 de junio ($t = 0$) y el 4 de julio ($t = 12\text{ días}$), se dispone de $13$ nodos equiespaciados con paso $h = 1\text{ día} = 86\,400\text{ s}$ ($12$ subintervalos en total).
 
@@ -209,16 +209,16 @@ Para cuantificar el volumen total evacuado $V = \int_{t_0}^{t_{12}} Q(t)\,dt$ en
 ### 4.1 – 4.4 Aplicación de las Reglas Cerradas de Newton-Cotes por Bloques
 
 1. **Regla del Trapecio ($12$ tramos de $1$ subintervalo):**
-   $$V_T = \sum_{i=0}^{11} \frac{h}{2}\big[Q(t_i) + Q(t_{i+1})\big] = 2\,652\,254\,928.0000\text{ m}^3 = \mathbf{2652.2549\text{ Mm}^3}$$
+   $$V_T = \sum_{i=0}^{11} \frac{h}{2}\big[Q(t_i) + Q(t_{i+1})\big] = 2\,652\,254\,928.0000\text{m}^3 = \mathbf{2652.2549\text{Mm}^3}$$
 
 2. **Regla de Simpson $1/3$ ($6$ bloques de $2$ subintervalos):**
-   $$V_{S1/3} = \sum_{k=0}^{5} \frac{h}{3}\big[Q(t_{2k}) + 4Q(t_{2k+1}) + Q(t_{2k+2})\big] = 2\,666\,129\,184.0000\text{ m}^3 = \mathbf{2666.1292\text{ Mm}^3}$$
+   $$V_{S1/3} = \sum_{k=0}^{5} \frac{h}{3}\big[Q(t_{2k}) + 4Q(t_{2k+1}) + Q(t_{2k+2})\big] = 2\,666\,129\,184.0000\text{m}^3 = \mathbf{2666.1292\text{Mm}^3}$$
 
 3. **Regla de Simpson $3/8$ ($4$ bloques de $3$ subintervalos):**
-   $$V_{S3/8} = \sum_{k=0}^{3} \frac{3h}{8}\big[Q(t_{3k}) + 3Q(t_{3k+1}) + 3Q(t_{3k+2}) + Q(t_{3k+3})\big] = 2\,666\,214\,792.0000\text{ m}^3 = \mathbf{2666.2148\text{ Mm}^3}$$
+   $$V_{S3/8} = \sum_{k=0}^{3} \frac{3h}{8}\big[Q(t_{3k}) + 3Q(t_{3k+1}) + 3Q(t_{3k+2}) + Q(t_{3k+3})\big] = 2\,666\,214\,792.0000\text{ m}^3 = \mathbf{2666.2148\text{Mm}^3}$$
 
 4. **Regla de Newton-Cotes cerrada $n = 4$ / Boole ($3$ bloques de $4$ subintervalos):**
-   $$V_{\text{NC4}} = \sum_{k=0}^{2} \frac{2h}{45}\big[7Q(t_{4k}) + 32Q(t_{4k+1}) + 12Q(t_{4k+2}) + 32Q(t_{4k+3}) + 7Q(t_{4k+4})\big] = 2\,659\,963\,276.8000\text{ m}^3 = \mathbf{2659.9633\text{ Mm}^3}$$
+   $$V_{\text{NC4}} = \sum_{k=0}^{2} \frac{2h}{45}\big[7Q(t_{4k}) + 32Q(t_{4k+1}) + 12Q(t_{4k+2}) + 32Q(t_{4k+3}) + 7Q(t_{4k+4})\big] = 2\,659\,963\,276.8000\text{m}^3 = \mathbf{2659.9633\text{Mm}^3}$$
 
    | Método de Integración | Estructura de Bloques | Orden de Error | Volumen Evacuado $[\text{Mm}^3]$ |
 | **Regla del Trapecio** | $12$ tramos ($n=1$) | $\mathcal{O}(h^2)$ | $2652.2549$ |
@@ -226,19 +226,19 @@ Para cuantificar el volumen total evacuado $V = \int_{t_0}^{t_{12}} Q(t)\,dt$ en
 | **Regla de Simpson $3/8$** | $4$ bloques ($n=3$) | $\mathcal{O}(h^4)$ | $2666.2148$ |
 | **Newton-Cotes cerrada $n = 4$ (Boole)** | $3$ bloques ($n=4$) | $\mathcal{O}(h^6)$ | $2659.9633$ |
 
-* **Discusión de precisión:** La Regla del Trapecio subestima el volumen en cerca de $13.9\text{ Mm}^3$ respecto a Simpson debido a que las cuerdas rectas cortan por debajo la zona cóncava hacia abajo del peak de crecida ($t \in [1, 3]$).
- Simpson $1/3$ y Simpson $3/8$ convergen prácticamente al mismo valor ($2666.13$ vs. $2666.21\text{ Mm}^3$, diferencia menor al $0.004\%$) por compartir orden $\mathcal{O}(h^4)$. 
- La regla de Boole ($n = 4$), aunque posee mayor orden asintótico $\mathcal{O}(h^6)$, ajusta polinomios de grado $4$ en bloques anchos de $4\text{ días}$ que oscilan levemente ante los quiebres abruptos del hidrograma.
+* **Discusión de precisión:** La Regla del Trapecio subestima el volumen en cerca de $13.9\text{Mm}^3$ respecto a Simpson debido a que las cuerdas rectas cortan por debajo la zona cóncava hacia abajo del peak de crecida ($t \in [1, 3]$).
+ Simpson $1/3$ y Simpson $3/8$ convergen prácticamente al mismo valor ($2666.13$ vs. $2666.21\text{Mm}^3$, diferencia menor al $0.004\%$) por compartir orden $\mathcal{O}(h^4)$. 
+ La regla de Boole ($n = 4$), aunque posee mayor orden asintótico $\mathcal{O}(h^6)$, ajusta polinomios de grado $4$ en bloques anchos de $4\text{días}$ que oscilan levemente ante los quiebres abruptos del hidrograma.
 
 ### 4.5 Exceso de Volumen Respecto al Caudal Base y Comparación con el Embalse Colbún
 
 * **Volumen base sin temporal ($Q_{\text{base}} = 268.15\text{ m}^3/\text{s}$ durante $12\text{ días}$):**
-  $$V_{\text{base}} = 268.15\text{ m}^3/\text{s} \times (12 \times 86\,400\text{ s}) = 278\,017\,920.0000\text{ m}^3 = \mathbf{278.0179\text{ Mm}^3}$$
+  $$V_{\text{base}} = 268.15\text{ m}^3/\text{s} \times (12 \times 86\,400\text{s}) = 278\,017\,920.0000\text{m}^3 = \mathbf{278.0179\text{Mm}^3}$$
 
 * **Exceso de volumen generado por el temporal (usando Simpson $1/3$):**
-  $$V_{\text{exceso}} = V_{S1/3} - V_{\text{base}} = 2666.1292 - 278.0179 = \mathbf{2388.1113\text{ Mm}^3}$$
+  $$V_{\text{exceso}} = V_{S1/3} - V_{\text{base}} = 2666.1292 - 278.0179 = \mathbf{2388.1113\text{Mm}^3}$$
 
-* **Porcentaje respecto a la capacidad del Embalse Colbún ($V_{\text{Colbún}} = 1544.0000\text{ Mm}^3$):**
+* **Porcentaje respecto a la capacidad del Embalse Colbún ($V_{\text{Colbún}} = 1544.0000\text{Mm}^3$):**
   $$\text{Porcentaje} = \frac{2388.1113}{1544.0000} \times 100\% = \mathbf{154.6704\%}$$
 
   El exceso de agua escurrido por el río Maule en solo $12\text{ días}$ superó en más de **$1.54\text{ veces}$** la capacidad máxima total de almacenamiento del Embalse Colbún, lo que explica la necesidad operativa de evacuar caudales extraordinarios por sus vertederos para resguardar la integridad estructural de la presa.
@@ -253,27 +253,27 @@ Para cuantificar el volumen total evacuado $V = \int_{t_0}^{t_{12}} Q(t)\,dt$ en
 
 ### 5.1 Volumen Total Precipitado en Talca y Equivalente en Piscinas Olímpicas
 
-Con la precipitación acumulada total al cabo de $96\text{ horas}$ de $P(96) = 155.8000\text{ mm} = 0.1558\text{ m}$ sobre una superficie urbana de $A = 232\text{ km}^2 = 2.32 \times 10^8\text{ m}^2$:
+Con la precipitación acumulada total al cabo de $96\text{horas}$ de $P(96) = 155.8000\text{mm} = 0.1558\text{m}$ sobre una superficie urbana de $A = 232\text{km}^2 = 2.32 \times 10^8\text{m}^2$:
 
 1. **Volumen total llovido:**
-   $$V_{\text{lluvia}} = P(96) \cdot A = 0.1558\text{ m} \times (232 \times 10^6\text{ m}^2) = \mathbf{36\,145\,600.0000\text{ m}^3} \quad (\mathbf{36.1456\text{ Mm}^3})$$
+   $$V_{\text{lluvia}} = P(96) \cdot A = 0.1558\text{ m} \times (232\times 10^6\text{m}^2) = \mathbf{36\,145\,600.0000\text{ m}^3} \quad (\mathbf{36.1456\text{Mm}^3})$$
 
-2. **Equivalente en piscinas olímpicas ($V_{\text{piscina}} = 2500.0000\text{ m}^3$):**
-   $$N_{\text{piscinas}} = \frac{36\,145\,600.0000}{2500.0000} = \mathbf{14\,458.2400\text{ piscinas olímpicas}}$$
+2. **Equivalente en piscinas olímpicas ($V_{\text{piscina}} = 2500.0000\text{m}^3$):**
+   $$N_{\text{piscinas}} = \frac{36\,145\,600.0000}{2500.0000} = \mathbf{14\,458.2400\text{piscinas olímpicas}}$$
 
 ### 5.2 Precipitación Diaria del 23 y 24 de Junio: Dato Estimado vs. Dato Real
 
-A partir de los acumulados a las $24\text{ h}$ ($P(24) = 54.6000\text{ mm}$) y a las $72\text{ h}$ ($P(72) = 114.8000\text{ mm}$),
- se compara la lluvia caída en cada jornada utilizando $P_{\text{est}}(48) = 82.9100\text{ mm}$ frente a $P_{\text{real}}(48) = 82.4000\text{ mm}$:
+A partir de los acumulados a las $24\text{h}$ ($P(24) = 54.6000\text{mm}$) y a las $72\text{h}$ ($P(72) = 114.8000\text{mm}$),
+ se compara la lluvia caída en cada jornada utilizando $P_{\text{est}}(48) = 82.9100\text{mm}$ frente a $P_{\text{real}}(48) = 82.4000\text{mm}$:
 
 | Escenario | Lluvia 23 de Junio $P(48) - P(24)$ $[\text{mm}]$ | Lluvia 24 de Junio $P(72) - P(48)$ $[\text{mm}]$ | Suma 23 + 24 de Junio $[\text{mm}]$ |
-| **Con $P(48)$ estimado ($82.9100\text{ mm}$)** | $28.3100$ | $31.8900$ | $60.2000$ |
-| **Con $P(48)$ real ($82.4000\text{ mm}$)** | $27.8000$ | $32.4000$ | $60.2000$ |
+| **Con $P(48)$ estimado ($82.9100\text{mm}$)** | $28.3100$ | $31.8900$ | $60.2000$ |
+| **Con $P(48)$ real ($82.4000\text{mm}$)** | $27.8000$ | $32.4000$ | $60.2000$ |
 | **Diferencia (Real $-$ Estimado)** | **$-0.5100$** | **$+0.5100$** | **$0.0000$** |
 
-* **Análisis de conservación del acumulado:** La interpolación sobreestimó la lluvia del 23 de junio en $0.5100\text{ mm}$ ($1.83\%$ relativo) 
+* **Análisis de conservación del acumulado:** La interpolación sobreestimó la lluvia del 23 de junio en $0.5100\text{mm}$ ($1.83\%$ relativo) 
 y subestimó exactamente en la misma magnitud ($0.5100\text{ mm}$, o $1.57\%$ relativo) la lluvia del 24 de junio. 
-No obstante, la **precipitación acumulada conjunta de ambos días permanece invariante en $60.2000\text{ mm}$**, ya que los valores extremos $P(24)$ y $P(72)$ son mediciones observadas exactas y el error de interpolación interna en $t = 48\text{ h}$ se cancela al sumar ambos subperiodos consecutivos.
+No obstante, la **precipitación acumulada conjunta de ambos días permanece invariante en $60.2000\text{mm}$**, ya que los valores extremos $P(24)$ y $P(72)$ son mediciones observadas exactas y el error de interpolación interna en $t = 48\text{ h}$ se cancela al sumar ambos subperiodos consecutivos.
 
 ![Comparación de Lluvia Diaria en Talca](results/p5_lluvia_diaria.png)
 
@@ -281,7 +281,7 @@ No obstante, la **precipitación acumulada conjunta de ambos días permanece inv
 
 Como se señalo previamente en el README.md, se aclara lo siguiente:
 
-**Promps usados:**
+**Promps usados: Uso general**
 "1. quiero q me ayudes un poco en un trabajo , primero que todo toma este pdf y analiza la tarea" 
 
 "2. luego podrias Generar el codgio basico de los archivos py con el metodo de cada uno y una funcion para la lectura de csv? por favor"
