@@ -3,12 +3,15 @@
 #Estudiantes: Ricardo Yañez, José Guerrero
 #Docente: Juan Manuel
 #Carrera: Ingeniería Civil Informática
+#Ramo: Computacion numerica
 
 import numpy as np
+from pathlib import Path
+import matplotlib.pyplot as plt
 
 # Leer el archivo lluvia_talca.csv (separado por ; y trabajando con "," para los decimales)
 
-def carga_lluvia(ruta_csv):
+def cargar_lluvia(ruta_csv):
 
     t_lista = []
     p_lista = []
@@ -71,7 +74,25 @@ def newton_regresivo(x , tabla , t_eval):
     return resultado
 
 
+# Archivo Main
+
+def main():
+    raiz = Path(__file__).resolve().parent.parent
+    ruta_csv = raiz / "data" / "lluvia_talca.csv"
+    carpeta_res = raiz / "results"
+    carpeta_res.mkdir(exist_ok=True)
+
+    t_all, p_all = cargar_lluvia(ruta_csv)
+
+# P1.1: Tabla de diferencias divididas con S = {39, 42, 45, 51, 54}
+    nodos_5 = [39.0, 42.0, 45.0, 51.0, 54.0]
+    idx_5 = [np.where(t_all == val)[0][0] for val in nodos_5]
+    x5 = t_all[idx_5]
+    y5 = p_all[idx_5]
+    tabla_5 = diferencias_divivididas(x5, y5)
 
 
-
-
+# P1.2: Estimación P(48)
+    t_obj = 48.0
+    p48_prog = newton_progresivo(x5, tabla_5, t_obj)
+    p48_reg = newton_regresivo(x5, tabla_5, t_obj)
