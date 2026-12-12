@@ -30,3 +30,8 @@ def main():
     carpeta_res.mkdir(exist_ok=True)
 
     t_all, p_all = cargar_lluvia(ruta_csv)
+
+    # P5.1: Volumen total en Talca y piscinas olímpicas
+    p96 = p_all[np.where(t_all == 96.0)[0][0]]
+    vol_total_m3 = p96 * 0.001 * (232.0 * 1e6)
+    piscinas = vol_total_m3 / 2500.0
