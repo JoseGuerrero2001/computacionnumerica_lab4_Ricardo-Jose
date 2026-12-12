@@ -79,10 +79,4 @@ y exporta las tablas .csv y gráficos .png correspondientes dentro de la carpeta
 
 Herramientas de Inteligencia Artificial Utilizadas
 
-Gemini(Google):
-Asistencia en la estructuración básica de los códigos en Python. 
-
-**Promps usados:**
-"1. quiero q me ayudes un poco en un trabajo , primero que todo toma este pdf y analiza la tarea" 
-
-"2. luego podrias Generar el codgio basico de los archivos py con el metodo de cada uno y una funcion para la lectura de csv? por favor"
+Gemini(Google): Asistencia en la estructuración básica de los códigos en Python. 
