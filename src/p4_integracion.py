@@ -93,7 +93,7 @@ def main():
     plt.axhline(268.15, color="tab:gray", linestyle="--", label="Caudal base sin temporal (268.15 m³/s)")
     plt.title("Volumen Evacuado por el Río Maule (22 junio - 4 julio 2023)")
     plt.xlabel("Tiempo t [días desde 22 junio]")
-    plt.ylabel("Caudal Q(t) [m³/s]")
+    plt.ylabel("Caudal Q(t) [m^3/s]")
     plt.grid(True, linestyle="--", alpha=0.5)
     plt.legend()
     plt.tight_layout()
