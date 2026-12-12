@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 
+#El código procede a leer el documento cargar_maule.csv, usando el separador (";") y una coma decimal.
 def cargar_caudal(ruta_csv):
-    #El código procede a leer el documento cargar_maule.csv, usando el separador (";") y una coma decimal.
     t_lista, q_lista = [], []
     with open(ruta_csv, "r", encoding="latin-1") as f:
         lineas = f.read().splitlines()
@@ -23,18 +23,23 @@ def cargar_caudal(ruta_csv):
     return np.array(t_lista), np.array(q_lista)
 
 
+#Funcion del trapecio
 def trapecio_bloques(y, h):
     total = 0.0
     for i in range(len(y) - 1):
         total += (h / 2.0) * (y[i] + y[i + 1])
     return total
 
+
+#Funcion simpson 1/3
 def simpson_13_bloques(y, h):
     total =  0.0
     for i in range(0, len(y) - 1, 2):
         total += (h/3.0)* (y[i] + 4.0 * y[i + 1] + y[i+2])
     return total
 
+
+#Funcion simpson 3/8
 def simpson_38_bloques(y, h):
     total = 0.0
     for i in range(0, len(y) - 1,3):

@@ -1,0 +1,25 @@
+#Estudiantes: Ricardo Yañez, José Guerrero
+#Docente: Juan Manuel
+#Carrera: Ingeniería Civil Informática
+#Ramo: Computacion numerica
+
+from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+
+#Lee lluvia_talca.csv (separador ';' y coma decimal).
+def cargar_lluvia(ruta_csv):
+    t_lista, p_lista = [], []
+    with open(ruta_csv, "r", encoding="latin-1") as f:
+        lineas = f.read().splitlines()
+
+    for linea in lineas[1:]:
+        if not linea.strip():
+            continue
+        partes = linea.strip().split(";")
+        t_lista.append(float(partes[0].replace(",", ".")))
+        p_str = partes[1].strip()
+        p_lista.append(np.nan if p_str.lower() == "sin dato" else float(p_str.replace(",", ".")))
+
+    return np.array(t_lista), np.array(p_lista)
+
