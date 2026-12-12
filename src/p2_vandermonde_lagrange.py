@@ -11,7 +11,17 @@ import matplotlib.pyplot as plt
 def cargar_caudal(ruta_csv):
     #Lee caudal_maule.csv (el separador ';' y coma con decimal).
     t_lista, q_lista = [], []
-    with open(ruta_csv, 'r', encoding"latin-1") as f: :
+    with open(ruta_csv, 'r', encoding="latin-1") as f:
+        lineas = f.read().splitlines()
+    
+    for linea in lineas[1:]:
+        if not linea.strip():
+            continue
+        partes = linea.strip().split(";")
+        t_lista.append(float(partes[0].replace(",", ".")))
+        q_lista.append(float(partes[1].replace(",", ".")))
+
+    return np.array(t_lista), np.array(q_lista)
 
 
 
@@ -88,3 +98,51 @@ def main():
     q_peak3 = evaluar_polinomio(t_peak3, coefs3)
     fecha_peak3 = dias_a_fecha_hora(t_peak3)
 
+    # P2.4: Peak cuadrático en S = {1, 2, 3}
+    s3 = [1.0, 2.0, 3.0]
+    idx3 = [np.where(t_all == val) [0][0] for val in s3]
+    t3 = t_all[idx3]
+    q3 = q_all[idx3]
+    A3 = np.column_stack([t3**2, t3, np.ones_like(t3)])
+    coefs2 = resolver_gauss(A3, q3)
+    t_peak2 = -coefs2[1] / (2.0 * coefs2[0])
+    q_peak2 = evaluar_polinomio(t_peak2, coefs2)
+    fecha_peak2 = dias_a_fecha_hora(t_peak2)
+
+    print("- - - P2: Vandermonde y Lagrange - - -")
+    print(f"P3(2.5) Vandermonde: {val_vand:.4f}| Lagrange: {val_lagr:.4f} m^3/s")
+    print(f"Peak P3: t* = {t_peak3:.4f} d ({fecha_peak3}) -> {q_peak3:.4f} m^3/s")
+    print(f"Peak P2: t* = {t_peak2:.4f} d ({fecha_peak2}) -> {q_peak2:.4f} m^3/s")
+
+    #Exportar tabla CSV a results/
+    ruta_tabla = carpeta_res / "p2_peaks_crecida.csv"
+    with open(ruta_tabla, "w", encoding="utf-8") as f:
+        f.write("modelo;t_peak_dias;fecha_hora_aprox;Q_max_m3s;tipo_calculo\n")
+        f.write(f"Cubico P3 (S={{0,1,2,3}}); {t_peak3:4f};{fecha_peak3};{q_peak3:.4f};Interpolacion\n")
+        f.write(f"Cuadratico P2 (S={{1,2,3}});{t_peak2:.4f};{fecha_peak2};{q_peak2:.4f};Interpolacion\n")
+
+    #Generar gráfico en results/
+
+    t_fino3 = np.linspace(0.0, 3.0, 200)
+    t_fino2 = np.linspace(1.0, 3.0, 150)
+    q_fino3 = [evaluar_polinomio(ti, coefs3) for ti in t_fino3]
+    q_fino2 = [evaluar_polinomio(ti, coefs2) for ti in t_fino2]
+
+    plt.figure(figsize=(8, 5))
+    plt.plot(t_fino3, q_fino3, label = "Polinomio Cúbico P3(t)", color="tab:blue")
+    plt.plot(t_fino2, q_fino2, "--", label="Polinomio Cuadrático P2(t)", color= "tab:orange")
+    plt.scatter(t4, q4, color= "black", zorder=5, label= "Datos diarios Q(t)")
+    plt.scatter([t_peak3], [q_peak3], color="tab:red", s= 70, zorder=6, label= f"Peak P3: {q_peak3:.1f}m^3/s (t={t_peak3:.2f} d)")
+    plt.scatter([t_peak2], [q_peak2], color="tab:green", marker="^", s=70, zorder=6, label=f"Peak P2: {q_peak2:.1f} m^3/s (t={t_peak2:.2f}d)")
+    plt.title("Estimación del Peak de Crecida del Río Maule")
+    plt.xlabel("Tiempo t [días desde 22 junio]")
+    plt.ylabel("Caudal Q(t) [m^3/s]")
+    plt.grid(True, linestyle = "--", alpha = 0.5)
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(carpeta_res / "p2_peak_crecida.png", dpi= 150)
+    plt.close()
+
+
+    if __name__ == "__main__":
+        main()
