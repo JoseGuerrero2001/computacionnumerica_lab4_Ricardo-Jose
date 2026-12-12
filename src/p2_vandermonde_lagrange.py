@@ -35,3 +35,11 @@ def lagrange(x_nodos, y_nodos, t_eval):
                 li *= (t_eval - x_nodos[j]) / (x_nodos[i] - x_nodos[j])
         total += y_nodos[i] * li
     return total
+
+def dias_a_fecha_hora(t_dias):
+    #Convierte al valor t (días desde el 22 de junio 00:00) a fecha y horas.
+    dia_entero = int(np.floor(t_dias))
+    horas_dec = (t_dias - dia_entero) * 24.0
+    hora = int(np.floor(horas_dec))
+    minuto = int(round((horas_dec - hora) * 60.0))
+    return f"{22 + dia_entero} de junio, {hora:02d}:{minuto:02d} h"
