@@ -36,11 +36,10 @@ A partir de los registros de 'data/lluvia_talca.csv' (exportados en 'results/p1_
     $$P_4(48) = 96.8000 - 12.4000 + 0.0667 - 0.7833 + 0.7733 = \mathbf{82.9100\text{mm}}$$
 
     * **Comparación entre fórmula progresiva y regresiva:**
-    Al evaluar el polinomio de Newton progresivo en $t = 48\text{h}$ se obtiene exactamente el mismo valor:
-    **$P_$(48) = 82.9100\text{mm}$**. El resultado no cambia porque, debido al **Teorema de Unicidad del Polinomio Interpolante**, 
+    Al evaluar el polinomio de Newton progresivo en $t=48\text{h}$ se obtiene exactamente el mismo valor:
+    $P_(48) = 82.9100\text{mm}$. El resultado no cambia porque, debido al **Teorema de Unicidad del Polinomio Interpolante**, 
     existe un único polinomio de grado menor o igual a $a$ que interpola los $5$ puntos distintos; las expresiones progresiva y regresiva corresponden únicamente a dos
     reordenamientos algebraicos distintos del mismo polinomio.
-    ![Interpolación de Newton en Talca](results/p1_newton_interpolacion.png)
 
     ### 1.3 Estimación del Error Agregando el Nodo $t = 57\text{h}$
     Incorporando el sexto nodo $(x_5,, y_5) = (57.0, 102.2)$, la diferencia dividida de quinto orden resulta
@@ -76,7 +75,7 @@ A partir de los registros de 'data/lluvia_talca.csv' (exportados en 'results/p1_
 
 Para ajustar el polinomio cúbico $P_3(t) = a_3 t^3 + a_2 t^2 + a_1 t + a_0$ a los caudales diarios $(0, 1072.99)$, $(1, 3442.50)$, $(2, 5481.77)$ y $(3, 5210.95)$, se plantea el sistema matricial $A\mathbf{a} = \mathbf{b}$:
 
-$$\begin{bmatrix}
+$\begin{bmatrix}
 0 & 0 & 0 & 1 \\
 1 & 1 & 1 & 1 \\
 8 & 4 & 2 & 1 \\
@@ -88,9 +87,9 @@ a_3 \\ a_2 \\ a_1 \\ a_0
 =
 \begin{bmatrix}
 1072.99 \\ 3442.50 \\ 5481.77 \\ 5210.95
-\end{bmatrix}$$
+\end{bmatrix}$
 
-Resolviendo mediante eliminación gaussiana con pivoteo parcial (verificado con `np.linalg.solve`), se obtienen los coeficientes exactos:
+Resolviendo mediante eliminación gaussiana con pivoteo parcial (verificado con 'np.linalg.solve'), se obtienen los coeficientes exactos:
 
 * $a_3 = -329.9750\text{ m}^3/(\text{s}\cdot\text{día}^3)$
 * $a_2 = 824.8050\text{ m}^3/(\text{s}\cdot\text{día}^2)$
@@ -137,7 +136,6 @@ Ajustando una parábola $P_2(t) = b_2 t^2 + b_1 t + b_0$ a los nodos $t \in \{1,
 
 * **Interpretación física de las diferencias:** El modelo cúbico $P_3(t)$ incorpora la brusca aceleración inicial del caudal entre $t = 0$ y $t = 1$ (cuando el río pasa de $1072.99$ a $3442.50\text{ m}^3/\text{s}$), lo que captura la asimetría característica de un hidrograma real (rama ascendente más empinada que la recesión) y proyecta un peak $113.3028\text{ m}^3/\text{s}$ mayor y $1\text{ hora } 25\text{ minutos}$ más tardío que la parábola simétrica $P_2(t)$.
 
-![Estimación del Peak de Crecida del Río Maule](results/p2_peak_crecida.png)
 
 ----
 
@@ -195,8 +193,6 @@ Aplicando diferencias finitas centradas con paso $h = 1\text{ día}$ mediante $Q
   * **Descenso (recesión) más rápido:** Ocurre en **$t = 4\text{ días}$** (26 de junio), con $Q'(4) = -1398.2450\text{(m}^3/\text{s})/\text{día}$, instante en que se vacía rápidamente el almacenamiento superficial de la cuenca. 
   A partir de $t = 5\text{días}$ el descenso se amortigua progresivamente debido al vaciado lento del flujo base subterráneo.
 
-![Tasas de Variación de Lluvia y Caudal](results/p3_tasas_variacion.png)
-
 ----
 
 ## Pregunta 4: Volumen Total Evacuado por el Río Maule — Integración de Newton-Cotes
@@ -243,7 +239,6 @@ Para cuantificar el volumen total evacuado $V = \int_{t_0}^{t_{12}} Q(t)\,dt$ en
 
   El exceso de agua escurrido por el río Maule en solo $12\text{ días}$ superó en más de **$1.54\text{ veces}$** la capacidad máxima total de almacenamiento del Embalse Colbún, lo que explica la necesidad operativa de evacuar caudales extraordinarios por sus vertederos para resguardar la integridad estructural de la presa.
 
-![Hidrograma y Volumen Evacuado del Río Maule](results/p4_hidrograma_volumen.png)
 
 ----
 
@@ -274,8 +269,6 @@ A partir de los acumulados a las $24\text{h}$ ($P(24) = 54.6000\text{mm}$) y a l
 * **Análisis de conservación del acumulado:** La interpolación sobreestimó la lluvia del 23 de junio en $0.5100\text{mm}$ ($1.83\%$ relativo) 
 y subestimó exactamente en la misma magnitud ($0.5100\text{ mm}$, o $1.57\%$ relativo) la lluvia del 24 de junio. 
 No obstante, la **precipitación acumulada conjunta de ambos días permanece invariante en $60.2000\text{mm}$**, ya que los valores extremos $P(24)$ y $P(72)$ son mediciones observadas exactas y el error de interpolación interna en $t = 48\text{ h}$ se cancela al sumar ambos subperiodos consecutivos.
-
-![Comparación de Lluvia Diaria en Talca](results/p5_lluvia_diaria.png)
 
 ## Declaración de Uso de Inteligencia Artificial (Prompts Utilizados)
 
